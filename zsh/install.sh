@@ -17,12 +17,15 @@ zsh_autosuggestions_dir="$HOME/.zsh/zsh-autosuggestions"
 exists "$zsh_autosuggestions_dir" || \
   step "Clone zsh-autosuggestions" git clone https://github.com/zsh-users/zsh-autosuggestions $zsh_autosuggestions_dir
 
+# .zshenv
+zshenv_path="$HOME/.zshenv"
+exists "$zshenv_path" || step "Hard link ~/.zshenv" \
+  ln .zshenv $zshenv_path
+
 # .zshrc
 zshrc_path="$HOME/.zshrc"
 exists "$zshrc_path" || step "Hard link ~/.zshrc" \
   ln .zshrc $zshrc_path
 
-# .zshenv
-zshenv_path="$HOME/.zshenv"
-exists "$zshenv_path" || step "Hard link ~/.zshenv" \
-  ln .zshenv $zshenv_path
+source $zshenv_path
+source $zshrc_path
