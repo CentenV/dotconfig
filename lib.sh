@@ -29,11 +29,18 @@ confirm() {
   [[ $reply == [yY]* || ( -z $reply && $default == true ) ]]
 }
 
-dir_exists() {
-  local dir="$1"
+# exists <path>
+# Checks for a file, folder or symlink
+# If there is one, asks whether to override it, and removes it on yes.
+# Fails when nothing is left at the path, so a clone or link can be chained with ||.
+exists() {
+  local target="$1"
 
-  [ -d "$dir" ]
-  # [ -d "$dir" ] && [ -n "$(ls -A -- "$dir")" ]
+  [ -e "$target" ] || [ -L "$target" ] || return 1
+
+  confirm "$target already exists. Override it?" && rm -rf -- "$target"
+
+  [ -e "$target" ] || [ -L "$target" ]
 }
 
 # step <label> <command...>
@@ -43,7 +50,7 @@ step() {
 
   shift
 
-  echo "> $@"
+  echo ">>> $@"
 
   if "$@"; then
     REPORT+="✅ $label"$'\n'
