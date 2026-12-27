@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-source "$(dirname "$0")/../lib.sh"
+DIRNAME=$(dirname "$0")
+
+source "$DIRNAME/../lib.sh"
 
 # gum is only used for output, so carry on in plain text without it.
 source_gum || exit 1
@@ -20,12 +22,9 @@ exists "$zsh_autosuggestions_dir" || \
 # .zshenv
 zshenv_path="$HOME/.zshenv"
 exists "$zshenv_path" || step "Hard link ~/.zshenv" \
-  ln .zshenv $zshenv_path
+  ln $DIRNAME/.zshenv $zshenv_path
 
 # .zshrc
 zshrc_path="$HOME/.zshrc"
 exists "$zshrc_path" || step "Hard link ~/.zshrc" \
-  ln .zshrc $zshrc_path
-
-source $zshenv_path
-source $zshrc_path
+  ln $DIRNAME/.zshrc $zshrc_path

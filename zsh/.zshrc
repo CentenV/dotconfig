@@ -4,9 +4,6 @@
 # Path to Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
-# Ensuring the XDG base directory specification
-export XDG_CONFIG_HOME="$HOME/.config"
-
 # Prompt Theme
 ZSH_THEME="bira"
 
@@ -87,11 +84,11 @@ source $ZSH/oh-my-zsh.sh
 # export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR='vim'
+else
+  export EDITOR='nvim'
+fi
 
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
@@ -104,7 +101,7 @@ source $HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 # export ZSH_AUTOCCOMPLETE_MAX_LINES=10
 
 # zsh History with fzf
-source <(fzf --zsh)
+(( $+commands[fastfetch] )) && source <(fzf --zsh)
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=50000
 SAVEHIST=100000
@@ -124,12 +121,20 @@ alias gf="git fetch"
 alias gd="git diff"
 
 # helm
-source <(helm completion zsh)
+(( $+commands[fastfetch] )) && source <(helm completion zsh)
 
 # kubectl
-source <(kubectl completion zsh)
+(( $+commands[fastfetch] )) && source <(kubectl completion zsh)
 
-# Startup Programs. Runs the commands/programs on the start of a new zsh session
+# SDKMAN
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# PATH
+# export PATH="$PATH:"
+# export PATH="$PATH:$HOME/Tools"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Startup Programs
 # fastfetch: prints the system information
-fastfetch
-
+(( $+commands[fastfetch] )) && fastfetch

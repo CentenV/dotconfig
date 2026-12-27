@@ -1,11 +1,4 @@
-##### Extended zsh functionality #####
-
-# PATH template (copy & add)
-# export PATH="$PATH:"
-
-# PATH
-export PATH="$PATH:$HOME/Tools"
-
-# SDKMAN
-# export SDKMAN_DIR="$HOME/.sdkman"
-# [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_STATE_HOME="$HOME/.local/state"
